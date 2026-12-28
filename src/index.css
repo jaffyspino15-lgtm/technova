@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-500;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-navy-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-navy-600;
+}
+
+/* Suppress non-essential motion during active emergencies or when user prefers reduced motion */
+[data-emergency='true'] .motion-decorative,
+[data-emergency='true'] .animate-pulse,
+[data-emergency='true'] .animate-bounce,
+[data-emergency='true'] .animate-ping,
+[data-emergency='true'] .animate-spin {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle healthcare command-center grid background in dark mode */
+.dark .bg-grid-navy {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.06), transparent 36%);
+}
+
+.bg-grid-navy {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.06), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.05), transparent 36%);
+}
