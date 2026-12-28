@@ -351,7 +351,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`FallGuard backend listening on http://${HOST}:${PORT}`);
+  console.log(`VIGITAG backend listening on http://${HOST}:${PORT}`);
   console.log(`  Data directory: ${DATA_DIR}`);
   console.log(`  ntfy subscribe: ${store.state.ntfyConfig.subscribeEnabled && store.state.ntfyConfig.topic ? 'enabled' : 'disabled (configure via .env or Alert Center)'}`);
   console.log(`  Telemetry API auth: ${DEVICE_API_KEY ? 'configured' : 'disabled (set DEVICE_API_KEY)'}`);

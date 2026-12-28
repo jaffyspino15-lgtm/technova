@@ -2,16 +2,16 @@ import type { AlertItem, DashboardPreferences, FallEvent } from '../types/fallgu
 import { FIRMWARE_SPECS } from '../constants/hardware';
 
 const KEYS = {
-  theme: 'fallguard:theme',
-  prefs: 'fallguard:preferences',
-  liveEvents: 'fallguard:live-events',
-  demoEvents: 'fallguard:demo-events',
-  liveAlerts: 'fallguard:live-alerts',
-  demoAlerts: 'fallguard:demo-alerts',
+  theme: 'vigitag:theme',
+  prefs: 'vigitag:preferences',
+  liveEvents: 'vigitag:live-events',
+  demoEvents: 'vigitag:demo-events',
+  liveAlerts: 'vigitag:live-alerts',
+  demoAlerts: 'vigitag:demo-alerts',
 } as const;
 
 export const DEFAULT_PREFERENCES: DashboardPreferences = {
-  deviceName: 'FallGuard Smart ID Card',
+  deviceName: 'VIGITAG Smart ID Card',
   ntfyServer: import.meta.env.VITE_DEFAULT_NTFY_SERVER || FIRMWARE_SPECS.referenceNtfyServer,
   ntfyTopic: import.meta.env.VITE_DEFAULT_NTFY_TOPIC || '',
   subscribeEnabled: false,

@@ -1,6 +1,6 @@
 import { Loader2 } from 'lucide-react';
 
-export function LoadingState({ label = 'Connecting to FallGuard…' }: { label?: string }) {
+export function LoadingState({ label = 'Connecting to VIGITAG…' }: { label?: string }) {
   return (
     <div
       role="status"

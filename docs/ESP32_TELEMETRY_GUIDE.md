@@ -1,6 +1,6 @@
-# FallGuard ESP32 Telemetry Integration Guide
+# VIGITAG ESP32 Telemetry Integration Guide
 
-This guide documents how to extend the existing **ESP32 + MPU6050** wearable ID card firmware so it can report live telemetry, online heartbeats, 10-second countdown states, and hardware indicators to the optional FallGuard Node.js backend.
+This guide documents how to extend the existing **ESP32 + MPU6050** wearable ID card firmware so it can report live telemetry, online heartbeats, 10-second countdown states, and hardware indicators to the optional VIGITAG Node.js backend.
 
 > **Current Firmware Note:** The existing ESP32 firmware only publishes urgent fall notifications to `ntfy` (`https://ntfy.sh/idclip-fall-alert-98421` as a reference). Live acceleration graphs, device online status, countdown progress, and SOS/LED/buzzer states require adding the telemetry HTTP calls described below.
 

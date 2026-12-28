@@ -33,7 +33,7 @@ export function AlertCenterPage() {
   const [topicInput, setTopicInput] = useState(ntfyStatus.topic || preferences.ntfyTopic);
   const [subscribeInput, setSubscribeInput] = useState(ntfyStatus.subscribeEnabled);
   const [testMessage, setTestMessage] = useState(
-    'Manual connectivity check from FallGuard dashboard.',
+    'Manual connectivity check from VIGITAG dashboard.',
   );
   const [sendExternally, setSendExternally] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -281,7 +281,7 @@ export function AlertCenterPage() {
                   type="text"
                   value={topicInput}
                   onChange={(e) => setTopicInput(e.target.value)}
-                  placeholder="e.g. my-private-fallguard-topic-x9k2"
+                  placeholder="e.g. my-private-vigitag-topic-x9k2"
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 dark:border-navy-600 dark:bg-navy-900 dark:text-white"
                 />
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">

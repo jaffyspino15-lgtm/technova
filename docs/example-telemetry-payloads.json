@@ -1,7 +1,7 @@
 {
   "normal_telemetry": {
     "deviceId": "esp32-id-card-01",
-    "deviceName": "FallGuard ID Card #01",
+    "deviceName": "VIGITAG ID Card #01",
     "timestamp": "2026-12-28T08:15:00.000Z",
     "ax": 0.45,
     "ay": -0.22,

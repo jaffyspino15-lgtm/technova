@@ -56,7 +56,7 @@ export function Sidebar({
           </div>
           <div>
             <div className="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-              FallGuard
+              VIGITAG
             </div>
             <div className="mt-1 text-[11px] font-medium text-cyan-600 dark:text-cyan-400">
               Smart ID Card Monitor

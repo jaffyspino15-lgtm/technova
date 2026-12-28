@@ -137,14 +137,14 @@ export async function publishTestNotification({ server, topic, accessToken, mess
   const base = server.replace(/\/+$/, '');
   const url = `${base}/${encodeURIComponent(topic.trim())}`;
   const headers = {
-    Title: '[TEST] FallGuard Connectivity Check',
+    Title: '[TEST] VIGITAG Connectivity Check',
     Priority: '2',
     Tags: 'test,information_source',
   };
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
   }
-  const body = `[TEST] ${message || 'Manual low-priority test notification from FallGuard dashboard. Not a real emergency.'}`;
+  const body = `[TEST] ${message || 'Manual low-priority test notification from VIGITAG dashboard. Not a real emergency.'}`;
   const res = await fetch(url, { method: 'POST', headers, body });
   if (!res.ok) {
     throw new Error(`ntfy publish failed with HTTP ${res.status}`);

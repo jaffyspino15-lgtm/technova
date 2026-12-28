@@ -11,7 +11,7 @@ function createInitialState() {
   return {
     device: {
       id: 'esp32-id-card',
-      name: 'FallGuard ID Card',
+      name: 'VIGITAG ID Card',
       lastSeenAt: null,
       monitoringState: 'unknown', // 'normal' | 'potential_fall' | 'alert' | 'cancelled' | 'unknown'
       latestTelemetry: null,
@@ -42,7 +42,7 @@ export class FallGuardStore {
   constructor(dataDir, offlineTimeoutSeconds = DEFAULT_OFFLINE_TIMEOUT_SECONDS) {
     this.dataDir = dataDir;
     this.offlineTimeoutSeconds = offlineTimeoutSeconds;
-    this.filePath = path.join(dataDir, 'fallguard-real-store.json');
+    this.filePath = path.join(dataDir, 'vigitag-real-store.json');
     this.state = createInitialState();
     this.load();
   }

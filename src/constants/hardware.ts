@@ -29,4 +29,4 @@ export const HARDWARE_CONSTRAINTS = [
 ] as const;
 
 export const PROTOTYPE_DISCLAIMER =
-  'Prototype monitoring system: FallGuard is a demonstration and research dashboard for an ESP32/MPU6050 wearable prototype. It is not a medical device and cannot guarantee fall detection, delivery of alerts, or emergency response.';
+  'Prototype monitoring system: VIGITAG is a demonstration and research dashboard for an ESP32/MPU6050 wearable prototype. It is not a medical device and cannot guarantee fall detection, delivery of alerts, or emergency response.';

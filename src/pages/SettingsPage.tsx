@@ -49,7 +49,7 @@ export function SettingsPage({
     setSavedNotice(null);
     try {
       updatePreferences({
-        deviceName: deviceName.trim() || 'FallGuard Smart ID Card',
+        deviceName: deviceName.trim() || 'VIGITAG Smart ID Card',
         offlineTimeoutSeconds: Math.max(10, Math.min(300, Number(offlineTimeout) || 30)),
         showAxesOnChart: showAxes,
       });

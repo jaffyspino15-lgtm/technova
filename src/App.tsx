@@ -123,7 +123,7 @@ function Shell() {
           {/* Backend status banner in Live mode */}
           {mode === 'live' && backendStatus === 'checking' && (
             <div className="mb-5">
-              <LoadingState label="Checking optional FallGuard backend…" />
+              <LoadingState label="Checking optional VIGITAG backend…" />
             </div>
           )}
           {mode === 'live' && backendStatus === 'offline' && backendError && (

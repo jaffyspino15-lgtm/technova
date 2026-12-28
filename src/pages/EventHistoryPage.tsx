@@ -20,7 +20,7 @@ export function EventHistoryPage() {
     if (filtered.length === 0) return;
     const csv = eventsToCsv(filtered);
     const stamp = new Date().toISOString().slice(0, 10);
-    downloadTextFile(`fallguard-${mode}-events-${stamp}.csv`, csv);
+    downloadTextFile(`vigitag-${mode}-events-${stamp}.csv`, csv);
   }
 
   return (

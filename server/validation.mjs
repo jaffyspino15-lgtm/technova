@@ -137,7 +137,7 @@ export function parseNtfyMessage(raw) {
   if (raw.event && raw.event !== 'message') return null;
 
   const message = sanitizeString(raw.message || '', 1000);
-  const title = sanitizeString(raw.title || 'FallGuard Notification', 160);
+  const title = sanitizeString(raw.title || 'VIGITAG Notification', 160);
   const tags = Array.isArray(raw.tags) ? raw.tags.map((t) => sanitizeString(String(t), 40)).filter(Boolean) : [];
   const priority = Number.isInteger(raw.priority) && raw.priority >= 1 && raw.priority <= 5 ? raw.priority : 3;
   const timestamp = raw.time ? new Date(raw.time * 1000).toISOString() : new Date().toISOString();

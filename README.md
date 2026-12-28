@@ -1,8 +1,8 @@
-# FallGuard – Smart ID Card Monitoring System
+# VIGITAG – Smart ID Card Monitoring System
 
 A modern, responsive IoT healthcare dashboard built with **React, TypeScript, Vite, Tailwind CSS, Recharts, and Lucide React** for monitoring an **ESP32 + MPU6050** wearable ID card fall-detection prototype that sends alerts through **ntfy**.
 
-> **Prototype Disclaimer:** FallGuard is a prototype monitoring system and **cannot guarantee fall detection, notification delivery, or emergency response**. It is not a certified medical device.
+> **Prototype Disclaimer:** VIGITAG is a prototype monitoring system and **cannot guarantee fall detection, notification delivery, or emergency response**. It is not a certified medical device.
 
 ---
 
