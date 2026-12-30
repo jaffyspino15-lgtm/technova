@@ -11,10 +11,10 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border bg-white/95 dark:bg-navy-850/90 backdrop-blur-sm transition-colors ${
+      className={`border bg-white shadow-subtle transition-colors ${
         emergency
-          ? 'border-red-500/60 shadow-glow-red dark:bg-red-950/20'
-          : 'border-slate-200 dark:border-navy-700/80 shadow-sm'
+          ? 'border-[#DC2626] bg-[#FEF2F2]/40'
+          : 'border-[#D5E2F2]'
       } ${className}`}
     >
       {children}
@@ -34,17 +34,17 @@ export function CardHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200/80 dark:border-navy-700/70 px-5 py-4">
-      <div className="flex items-start gap-3 min-w-0">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E2F2] bg-[#F5F8FC] px-5 py-3.5">
+      <div className="flex items-center gap-2.5 min-w-0">
         {icon && (
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400">
-            {icon}
-          </div>
+          <span className="shrink-0 text-[#2563EB]">{icon}</span>
         )}
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
+          <h2 className="text-[13px] font-bold tracking-[-0.01em] text-[#14243B]">
+            {title}
+          </h2>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
+            <p className="mt-0.5 text-[11.5px] text-[#64748B]">{subtitle}</p>
           )}
         </div>
       </div>

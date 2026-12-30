@@ -36,7 +36,7 @@ export function EventHistoryPage() {
                 <button
                   type="button"
                   onClick={clearDemoHistory}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/35 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-500/20 dark:text-red-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 border border-[#FECACA] bg-[#FEF2F2] px-3 py-1.5 text-xs font-semibold text-[#B91C1C] hover:bg-[#FEE2E2] transition-colors"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Clear Demo Log</span>
@@ -46,7 +46,7 @@ export function EventHistoryPage() {
                 type="button"
                 disabled={filtered.length === 0}
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center gap-1.5 bg-[#2563EB] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export CSV</span>
@@ -56,29 +56,33 @@ export function EventHistoryPage() {
         />
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-200/80 dark:border-navy-700/70 px-5 py-3.5">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#D5E2F2] bg-white px-5 py-3.5">
+          <div className="relative flex-1 min-w-[220px]">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
             <input
               type="search"
               aria-label="Search event history"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search title, description, source, or acceleration…"
-              className="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 py-2 text-xs text-slate-900 dark:border-navy-600 dark:bg-navy-900 dark:text-white"
+              className="w-full border border-[#D5E2F2] bg-[#F5F8FC] pl-9 pr-3 py-2 text-xs text-[#14243B] placeholder:text-[#64748B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
             />
           </div>
 
-          <div role="group" aria-label="Filter events by status" className="flex flex-wrap gap-1.5">
+          <div
+            role="group"
+            aria-label="Filter events by status"
+            className="inline-flex border border-[#D5E2F2] bg-[#F5F8FC] divide-x divide-[#D5E2F2]"
+          >
             {(['all', 'normal', 'cancelled', 'escalated'] as const).map((status) => (
               <button
                 key={status}
                 type="button"
                 onClick={() => setStatusFilter(status)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-colors ${
+                className={`px-3 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                   statusFilter === status
-                    ? 'bg-cyan-600 text-white'
-                    : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-navy-800'
+                    ? 'bg-[#2563EB] text-white'
+                    : 'text-[#64748B] hover:bg-[#EAF2FF] hover:text-[#14243B]'
                 }`}
               >
                 {status}
@@ -102,7 +106,7 @@ export function EventHistoryPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-navy-700 text-slate-500 dark:text-slate-400">
+              <thead className="border-b border-[#D5E2F2] bg-[#F5F8FC] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#64748B]">
                 <tr>
                   <th className="px-5 py-3 font-semibold">Timestamp (Local)</th>
                   <th className="px-5 py-3 font-semibold">Title</th>
@@ -112,20 +116,20 @@ export function EventHistoryPage() {
                   <th className="px-5 py-3 font-semibold text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70 dark:divide-navy-700/60">
+              <tbody className="divide-y divide-[#D5E2F2]">
                 {filtered.map((ev) => (
                   <tr
                     key={ev.id}
-                    className="hover:bg-slate-50 dark:hover:bg-navy-800/40 cursor-pointer"
+                    className="hover:bg-[#F5F8FC] cursor-pointer transition-colors"
                     onClick={() => setSelected(ev)}
                   >
-                    <td className="px-5 py-3 font-mono whitespace-nowrap">
+                    <td className="px-5 py-3.5 font-mono text-[#64748B] whitespace-nowrap">
                       {formatLocalDateTime(ev.timestamp)}
                     </td>
-                    <td className="px-5 py-3 font-semibold text-slate-900 dark:text-slate-100">
+                    <td className="px-5 py-3.5 font-bold text-[#14243B]">
                       {ev.title}
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <Badge
                         variant={
                           ev.status === 'escalated'
@@ -140,22 +144,22 @@ export function EventHistoryPage() {
                         {ev.status}
                       </Badge>
                     </td>
-                    <td className="px-5 py-3 font-mono whitespace-nowrap">
+                    <td className="px-5 py-3.5 font-mono text-[#14243B] whitespace-nowrap tabular-nums">
                       {formatMs2(ev.peakAcceleration)}
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <Badge variant={ev.simulated ? 'amber' : 'neutral'}>
                         {ev.simulated ? 'SIMULATED' : ev.source.toUpperCase()}
                       </Badge>
                     </td>
-                    <td className="px-5 py-3 text-right">
+                    <td className="px-5 py-3.5 text-right">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelected(ev);
                         }}
-                        className="font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
+                        className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2563EB] hover:underline"
                       >
                         Inspect
                       </button>
@@ -168,33 +172,34 @@ export function EventHistoryPage() {
         )}
       </Card>
 
-      {/* Event detail modal */}
+      {/* Sharp architectural event detail modal */}
       {selected && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="event-detail-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#14243B]/50 p-4"
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-navy-600 dark:bg-navy-900"
+            className="w-full max-w-lg border border-[#14243B] bg-white shadow-elevated"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-navy-700 px-5 py-4">
-              <h3 id="event-detail-title" className="text-sm font-bold text-slate-900 dark:text-white">
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8]" />
+            <div className="flex items-center justify-between border-b border-[#D5E2F2] bg-[#F5F8FC] px-5 py-4">
+              <h3 id="event-detail-title" className="text-[14px] font-bold text-[#14243B]">
                 {selected.title}
               </h3>
               <button
                 type="button"
                 aria-label="Close event details"
                 onClick={() => setSelected(null)}
-                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800"
+                className="p-1 text-[#64748B] hover:bg-[#EAF2FF] hover:text-[#14243B] transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="space-y-3.5 p-5 text-xs">
+            <div className="space-y-4 p-5 text-xs">
               <div className="flex flex-wrap gap-2">
                 <Badge
                   variant={
@@ -211,36 +216,36 @@ export function EventHistoryPage() {
                   {selected.simulated ? 'SIMULATED DATA' : `LIVE (${selected.source})`}
                 </Badge>
               </div>
-              <p className="leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="leading-relaxed text-[#64748B]">
                 {selected.description}
               </p>
-              <dl className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50/70 dark:bg-navy-950/60 p-3.5">
-                <div>
-                  <dt className="text-[11px] text-slate-500 dark:text-slate-400">Timestamp</dt>
-                  <dd className="mt-0.5 font-mono font-medium text-slate-900 dark:text-slate-100">
+              <dl className="grid grid-cols-2 border border-[#D5E2F2] bg-[#F5F8FC]">
+                <div className="p-3.5 border-b border-r border-[#D5E2F2]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#64748B]">Timestamp</dt>
+                  <dd className="mt-1 font-mono font-medium text-[#14243B]">
                     {formatLocalDateTime(selected.timestamp)}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] text-slate-500 dark:text-slate-400">Peak Magnitude</dt>
-                  <dd className="mt-0.5 font-mono font-medium text-slate-900 dark:text-slate-100">
+                <div className="p-3.5 border-b border-[#D5E2F2]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#64748B]">Peak Magnitude</dt>
+                  <dd className="mt-1 font-mono font-semibold text-[#14243B] tabular-nums">
                     {formatMs2(selected.peakAcceleration)}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] text-slate-500 dark:text-slate-400">Threshold</dt>
-                  <dd className="mt-0.5 font-mono font-medium text-slate-900 dark:text-slate-100">
+                <div className="p-3.5 border-r border-[#D5E2F2]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#64748B]">Threshold</dt>
+                  <dd className="mt-1 font-mono font-medium text-[#14243B]">
                     {selected.threshold} m/s²
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] text-slate-500 dark:text-slate-400">X / Y / Z</dt>
-                  <dd className="mt-0.5 font-mono font-medium text-slate-900 dark:text-slate-100">
+                <div className="p-3.5">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#64748B]">X / Y / Z</dt>
+                  <dd className="mt-1 font-mono font-medium text-[#14243B]">
                     {selected.ax !== null ? `${selected.ax} / ${selected.ay} / ${selected.az}` : 'Not reported'}
                   </dd>
                 </div>
               </dl>
-              <div className="font-mono text-[10px] text-slate-400 break-all">ID: {selected.id}</div>
+              <div className="font-mono text-[10px] text-[#64748B] break-all">ID: {selected.id}</div>
             </div>
           </div>
         </div>

@@ -1,20 +1,19 @@
-import { useEffect, useState } from 'react';
-import { loadStoredTheme, saveStoredTheme } from '../utils/storage';
+import { useEffect } from 'react';
+import { saveStoredTheme } from '../utils/storage';
 
+/**
+ * VIGITAG uses a permanent high-precision light-mode aesthetic.
+ * Clears any legacy dark class or stored preference on mount.
+ */
 export function useTheme() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => loadStoredTheme());
-
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    saveStoredTheme(theme);
-  }, [theme]);
+    document.documentElement.classList.remove('dark');
+    saveStoredTheme('light');
+  }, []);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
-  return { theme, setTheme, toggleTheme };
+  return {
+    theme: 'light' as const,
+    setTheme: () => undefined,
+    toggleTheme: () => undefined,
+  };
 }

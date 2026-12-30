@@ -20,7 +20,11 @@ export function Tooltip({
       onBlur={() => setOpen(false)}
     >
       {children ? (
-        <span aria-describedby={open ? id : undefined} tabIndex={0} className="inline-flex items-center cursor-help rounded">
+        <span
+          aria-describedby={open ? id : undefined}
+          tabIndex={0}
+          className="inline-flex items-center cursor-help"
+        >
           {children}
         </span>
       ) : (
@@ -28,7 +32,7 @@ export function Tooltip({
           type="button"
           aria-label={content}
           aria-describedby={open ? id : undefined}
-          className="inline-flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:text-cyan-500 focus:text-cyan-500 transition-colors"
+          className="inline-flex h-4 w-4 items-center justify-center text-[#64748B] hover:text-[#2563EB] focus:text-[#2563EB] transition-colors"
         >
           <HelpCircle className="h-3.5 w-3.5" />
         </button>
@@ -37,7 +41,7 @@ export function Tooltip({
         <span
           id={id}
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-normal leading-relaxed text-slate-700 shadow-lg dark:border-navy-600 dark:bg-navy-900 dark:text-slate-200"
+          className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 border border-[#14243B] bg-[#14243B] px-3 py-2 text-[11.5px] font-normal leading-relaxed text-white shadow-elevated"
         >
           {content}
         </span>

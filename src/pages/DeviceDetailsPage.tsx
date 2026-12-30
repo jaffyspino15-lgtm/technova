@@ -30,7 +30,6 @@ export function DeviceDetailsPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        {/* Hardware Spec Table */}
         <Card>
           <CardHeader
             title="Hardware & Sensor Configuration"
@@ -42,11 +41,14 @@ export function DeviceDetailsPage() {
               </Badge>
             }
           />
-          <dl className="divide-y divide-slate-200/70 dark:divide-navy-700/60">
+          <dl className="divide-y divide-[#D5E2F2]">
             {specs.map((spec) => (
-              <div key={spec.label} className="flex items-center justify-between gap-4 px-5 py-3 text-xs">
-                <dt className="text-slate-500 dark:text-slate-400">{spec.label}</dt>
-                <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100 text-right">
+              <div
+                key={spec.label}
+                className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs hover:bg-[#F5F8FC] transition-colors"
+              >
+                <dt className="text-[#64748B] font-medium">{spec.label}</dt>
+                <dd className="font-mono font-semibold text-[#14243B] text-right">
                   {spec.value}
                 </dd>
               </div>
@@ -54,28 +56,27 @@ export function DeviceDetailsPage() {
           </dl>
         </Card>
 
-        {/* GPIO Pinout Mapping */}
         <Card>
           <CardHeader
             title="ESP32 GPIO Pinout Mapping"
             subtitle="Physical connections for MPU6050, SOS button, LED & buzzer"
             icon={<Gauge className="h-4 w-4" />}
           />
-          <div className="p-5 space-y-3">
+          <div className="divide-y divide-[#D5E2F2]">
             {FIRMWARE_SPECS.pins.map((pin) => (
               <div
                 key={pin.gpio}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-navy-700/70 dark:bg-navy-900/60"
+                className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-[#F5F8FC] transition-colors"
               >
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                  <div className="text-[13px] font-bold text-[#14243B]">
                     {pin.signal}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="mt-0.5 text-[11.5px] text-[#64748B]">
                     {pin.role}
                   </div>
                 </div>
-                <span className="shrink-0 rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1 font-mono text-xs font-bold text-cyan-700 dark:text-cyan-300">
+                <span className="shrink-0 border border-[#BFDBFE] bg-[#EAF2FF] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#2563EB]">
                   {pin.gpio}
                 </span>
               </div>
@@ -84,7 +85,6 @@ export function DeviceDetailsPage() {
         </Card>
       </div>
 
-      {/* Integration & Runtime Diagnostics */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Card>
           <CardHeader
@@ -93,29 +93,29 @@ export function DeviceDetailsPage() {
             icon={<Radio className="h-4 w-4" />}
           />
           <div className="space-y-4 p-5 text-xs">
-            <div className="rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50/70 dark:bg-navy-900/60 p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="border border-[#D5E2F2] border-l-[3px] border-l-[#2563EB] bg-[#F5F8FC] p-4">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                 Current Firmware Reference Alert URL
               </div>
-              <div className="mt-1.5 break-all font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-300">
+              <div className="mt-1.5 break-all font-mono text-xs font-semibold text-[#2563EB]">
                 {FIRMWARE_SPECS.referenceNtfyEndpoint}
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                For production deployments, switch to a configurable private ntfy topic and configure server-side access tokens in <code>.env</code>.
+              <p className="mt-2 text-[11.5px] leading-relaxed text-[#64748B]">
+                For production deployments, switch to a configurable private ntfy topic and configure server-side access tokens in <code className="font-mono">.env</code>.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="flex items-center justify-between rounded-xl border border-slate-200/80 dark:border-navy-700/70 px-3.5 py-2.5">
-                <span className="text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#D5E2F2] divide-y sm:divide-y-0 sm:divide-x divide-[#D5E2F2]">
+              <div className="flex items-center justify-between px-4 py-3">
+                <span className="text-[#64748B] font-medium flex items-center gap-1.5">
                   <Wifi className="h-3.5 w-3.5" /> Backend Relay
                 </span>
                 <Badge variant={backendStatus === 'connected' ? 'green' : 'neutral'}>
                   {backendStatus}
                 </Badge>
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-slate-200/80 dark:border-navy-700/70 px-3.5 py-2.5">
-                <span className="text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+              <div className="flex items-center justify-between px-4 py-3">
+                <span className="text-[#64748B] font-medium flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5" /> API Key Auth
                 </span>
                 <Badge variant={capabilities.telemetryAuthConfigured ? 'green' : 'neutral'}>
@@ -124,11 +124,20 @@ export function DeviceDetailsPage() {
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
-              <div>Device ID: <span className="font-mono text-slate-700 dark:text-slate-300">{device.id}</span></div>
-              <div>Last seen: <span className="font-mono text-slate-700 dark:text-slate-300">{formatLocalDateTime(device.lastSeenAt)}</span></div>
-              <div>Firmware reported: <span className="font-mono text-slate-700 dark:text-slate-300">{device.firmwareVersion || 'Not reported'}</span></div>
-            </div>
+            <dl className="divide-y divide-[#D5E2F2] border border-[#D5E2F2] text-[11.5px]">
+              <div className="flex justify-between px-4 py-2.5">
+                <dt className="text-[#64748B]">Device ID</dt>
+                <dd className="font-mono text-[#14243B]">{device.id}</dd>
+              </div>
+              <div className="flex justify-between px-4 py-2.5">
+                <dt className="text-[#64748B]">Last seen</dt>
+                <dd className="font-mono text-[#14243B]">{formatLocalDateTime(device.lastSeenAt)}</dd>
+              </div>
+              <div className="flex justify-between px-4 py-2.5">
+                <dt className="text-[#64748B]">Firmware reported</dt>
+                <dd className="font-mono text-[#14243B]">{device.firmwareVersion || 'Not reported'}</dd>
+              </div>
+            </dl>
           </div>
         </Card>
 
@@ -138,10 +147,12 @@ export function DeviceDetailsPage() {
             subtitle="Transparent hardware limitations"
             icon={<AlertTriangle className="h-4 w-4" />}
           />
-          <ul className="space-y-2.5 p-5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            {HARDWARE_CONSTRAINTS.map((note) => (
-              <li key={note} className="flex items-start gap-2.5">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
+          <ul className="divide-y divide-[#D5E2F2] text-[12px] leading-relaxed text-[#64748B]">
+            {HARDWARE_CONSTRAINTS.map((note, idx) => (
+              <li key={note} className="flex items-start gap-3 px-5 py-3.5">
+                <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#2563EB]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
                 <span>{note}</span>
               </li>
             ))}

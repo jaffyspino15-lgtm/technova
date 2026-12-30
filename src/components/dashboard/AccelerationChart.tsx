@@ -41,7 +41,7 @@ export function AccelerationChart({
             <button
               type="button"
               onClick={onEnableDemo}
-              className="rounded-xl bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-cyan-500 transition-colors"
+              className="bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
             >
               Open Demo Mode
             </button>
@@ -65,50 +65,61 @@ export function AccelerationChart({
   );
 
   return (
-    <div className="h-72 w-full px-2 pt-3 pb-1">
+    <div className="h-72 w-full px-3 pt-4 pb-2 bg-white">
       {isDemo && (
-        <div className="mb-1 px-3 text-[11px] font-medium text-amber-600 dark:text-amber-300">
-          Simulated telemetry stream — values are generated locally for preview
+        <div className="mb-1.5 px-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#2563EB]">
+          Simulated telemetry stream — generated locally for preview
         </div>
       )}
       <ResponsiveContainer width="100%" height="92%">
         <LineChart data={chartData} margin={{ top: 10, right: 18, left: 0, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
+          <CartesianGrid strokeDasharray="2 4" stroke="#D5E2F2" />
           <XAxis
             dataKey="time"
-            tick={{ fontSize: 11, fill: '#94a3b8' }}
-            minTickGap={24}
+            tick={{ fontSize: 10.5, fill: '#64748B', fontFamily: 'IBM Plex Mono, monospace' }}
+            stroke="#D5E2F2"
+            minTickGap={26}
           />
           <YAxis
             domain={[0, Math.ceil(maxObserved)]}
             unit=" m/s²"
-            width={62}
-            tick={{ fontSize: 11, fill: '#94a3b8' }}
+            width={64}
+            tick={{ fontSize: 10.5, fill: '#64748B', fontFamily: 'IBM Plex Mono, monospace' }}
+            stroke="#D5E2F2"
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#0b1830',
-              borderColor: '#172d52',
-              borderRadius: '12px',
-              color: '#f1f5f9',
-              fontSize: '12px',
+              backgroundColor: '#14243B',
+              borderColor: '#14243B',
+              borderRadius: '0px',
+              color: '#FFFFFF',
+              fontSize: '11.5px',
+              fontFamily: 'IBM Plex Mono, monospace',
+              boxShadow: '0 8px 24px -8px rgba(20, 36, 59, 0.25)',
             }}
             formatter={(val: number, name: string) => [
               typeof val === 'number' ? `${val.toFixed(2)} m/s²` : '—',
               name,
             ]}
           />
-          <Legend wrapperStyle={{ fontSize: '12px' }} />
+          <Legend
+            wrapperStyle={{
+              fontSize: '11px',
+              fontFamily: 'IBM Plex Mono, monospace',
+              color: '#64748B',
+            }}
+          />
           <ReferenceLine
             y={threshold}
-            stroke="#ef4444"
-            strokeDasharray="6 4"
-            strokeWidth={2}
+            stroke="#DC2626"
+            strokeDasharray="4 4"
+            strokeWidth={1.5}
             label={{
-              value: `Threshold ${threshold} m/s²`,
+              value: `THRESHOLD ${threshold} m/s²`,
               position: 'insideTopRight',
-              fill: '#ef4444',
-              fontSize: 11,
+              fill: '#DC2626',
+              fontSize: 10,
+              fontFamily: 'IBM Plex Mono, monospace',
               fontWeight: 600,
             }}
           />
@@ -116,11 +127,11 @@ export function AccelerationChart({
             type="monotone"
             dataKey="magnitude"
             name="Magnitude"
-            stroke="#06b6d4"
-            strokeWidth={2.5}
+            stroke="#2563EB"
+            strokeWidth={2.25}
             dot={false}
             isAnimationActive={!isEmergency}
-            animationDuration={250}
+            animationDuration={220}
           />
           {showAxes && (
             <>
@@ -128,9 +139,8 @@ export function AccelerationChart({
                 type="monotone"
                 dataKey="ax"
                 name="X-axis"
-                stroke="#14b8a6"
-                strokeWidth={1.3}
-                strokeOpacity={0.75}
+                stroke="#38BDF8"
+                strokeWidth={1.25}
                 dot={false}
                 isAnimationActive={false}
               />
@@ -138,8 +148,8 @@ export function AccelerationChart({
                 type="monotone"
                 dataKey="ay"
                 name="Y-axis"
-                stroke="#a855f7"
-                strokeWidth={1.3}
+                stroke="#64748B"
+                strokeWidth={1.2}
                 strokeOpacity={0.75}
                 dot={false}
                 isAnimationActive={false}
@@ -148,9 +158,9 @@ export function AccelerationChart({
                 type="monotone"
                 dataKey="az"
                 name="Z-axis"
-                stroke="#f59e0b"
-                strokeWidth={1.3}
-                strokeOpacity={0.75}
+                stroke="#14243B"
+                strokeWidth={1.2}
+                strokeOpacity={0.55}
                 dot={false}
                 isAnimationActive={false}
               />

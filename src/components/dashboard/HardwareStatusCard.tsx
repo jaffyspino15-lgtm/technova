@@ -11,7 +11,7 @@ export function HardwareStatusCard({ device }: { device: DeviceSnapshot }) {
       pin: 'GPIO 25',
       value: device.sosPressed,
       activeText: 'Pressed',
-      inactiveText: 'Idle (Not Pressed)',
+      inactiveText: 'Idle',
       activeVariant: 'green' as const,
       icon: CircleDot,
       tooltip: 'Physical button on the ID card that cancels a pending 10-second fall alert.',
@@ -20,7 +20,7 @@ export function HardwareStatusCard({ device }: { device: DeviceSnapshot }) {
       label: 'Status LED',
       pin: 'GPIO 26',
       value: device.ledActive,
-      activeText: 'Blinking (250 ms)',
+      activeText: 'Blinking 250ms',
       inactiveText: 'Off',
       activeVariant: 'amber' as const,
       icon: Lightbulb,
@@ -30,7 +30,7 @@ export function HardwareStatusCard({ device }: { device: DeviceSnapshot }) {
       label: 'Buzzer',
       pin: 'GPIO 27',
       value: device.buzzerActive,
-      activeText: 'Pulsing (250 ms)',
+      activeText: 'Pulsing 250ms',
       inactiveText: 'Silent',
       activeVariant: 'red' as const,
       icon: Volume2,
@@ -44,28 +44,28 @@ export function HardwareStatusCard({ device }: { device: DeviceSnapshot }) {
         title="Hardware Indicators"
         subtitle="Reported component states (SOS, LED & buzzer)"
       />
-      <div className="divide-y divide-slate-200/70 dark:divide-navy-700/60">
+      <div className="divide-y divide-[#D5E2F2]">
         {items.map((item) => {
           const Icon = item.icon;
           const reported = item.value !== null && item.value !== undefined;
           return (
             <div key={item.label} className="flex items-center justify-between gap-3 px-5 py-3.5">
               <div className="flex items-center gap-3">
-                <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                <span
+                  className={`flex h-8 w-8 items-center justify-center border ${
                     item.value === true
-                      ? 'bg-amber-500/15 text-amber-500'
-                      : 'bg-slate-100 text-slate-500 dark:bg-navy-800 dark:text-slate-400'
+                      ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]'
+                      : 'border-[#D5E2F2] bg-[#F5F8FC] text-[#64748B]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
-                </div>
+                </span>
                 <div>
-                  <div className="flex items-center gap-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#14243B]">
                     <span>{item.label}</span>
                     <Tooltip content={item.tooltip} />
                   </div>
-                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="font-mono text-[10.5px] text-[#64748B]">
                     {item.pin}
                   </div>
                 </div>
@@ -82,7 +82,7 @@ export function HardwareStatusCard({ device }: { device: DeviceSnapshot }) {
         })}
       </div>
       {!device.telemetrySupported && (
-        <div className="border-t border-slate-200/70 dark:border-navy-700/60 px-5 py-3 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="border-t border-[#D5E2F2] bg-[#F5F8FC] px-5 py-3 text-[11px] leading-relaxed text-[#64748B]">
           Hardware pin states are not published by the current alert-only ESP32 firmware. Add telemetry reporting to display live status.
         </div>
       )}

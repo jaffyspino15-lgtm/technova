@@ -13,13 +13,7 @@ import { Card, CardHeader } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { ErrorBanner } from '../components/ui/ErrorBanner';
 
-export function SettingsPage({
-  theme,
-  onToggleTheme,
-}: {
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
-}) {
+export function SettingsPage() {
   const {
     preferences,
     updatePreferences,
@@ -72,15 +66,14 @@ export function SettingsPage({
       {savedNotice && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-800 dark:text-emerald-200"
+          className="flex items-center gap-2 border border-[#A7F3D0] border-l-[3px] border-l-[#059669] bg-[#ECFDF5] px-4 py-3 text-xs font-medium text-[#065F46]"
         >
-          <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+          <CheckCircle2 className="h-4 w-4 text-[#059669] shrink-0" />
           <span>{savedNotice}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        {/* Dashboard Preferences */}
         <Card>
           <CardHeader
             title="Dashboard Preferences"
@@ -90,19 +83,19 @@ export function SettingsPage({
           />
           <div className="space-y-4 p-5 text-xs">
             <div>
-              <label className="block font-medium text-slate-700 dark:text-slate-300">
+              <label className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
                 Device Display Name
               </label>
               <input
                 type="text"
                 value={deviceName}
                 onChange={(e) => setDeviceName(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-navy-600 dark:bg-navy-900 dark:text-white"
+                className="mt-1.5 w-full border border-[#D5E2F2] bg-white px-3 py-2 text-xs text-[#14243B] focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium text-slate-700 dark:text-slate-300">
+              <label className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
                 Offline Connectivity Timeout (seconds)
               </label>
               <input
@@ -111,17 +104,17 @@ export function SettingsPage({
                 max={300}
                 value={offlineTimeout}
                 onChange={(e) => setOfflineTimeout(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 dark:border-navy-600 dark:bg-navy-900 dark:text-white"
+                className="mt-1.5 w-full border border-[#D5E2F2] bg-white px-3 py-2 font-mono text-xs text-[#14243B] focus:border-[#2563EB] focus:outline-none"
               />
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="mt-1.5 text-[11px] text-[#64748B]">
                 Marks a previously online device as Offline after this duration without telemetry.
               </p>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-navy-700 px-3.5 py-2.5">
+            <div className="flex items-center justify-between border border-[#D5E2F2] bg-[#F5F8FC] px-4 py-3">
               <div>
-                <div className="font-medium text-slate-900 dark:text-white">Show X / Y / Z Axes on Chart</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="font-semibold text-[#14243B]">Show X / Y / Z Axes on Chart</div>
+                <div className="text-[11px] text-[#64748B]">
                   Overlay individual axes along with magnitude.
                 </div>
               </div>
@@ -129,29 +122,22 @@ export function SettingsPage({
                 type="checkbox"
                 checked={showAxes}
                 onChange={(e) => setShowAxes(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+                className="h-4 w-4 accent-[#2563EB]"
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-navy-700 px-3.5 py-2.5">
+            <div className="flex items-center justify-between border border-[#D5E2F2] bg-[#F5F8FC] px-4 py-3">
               <div>
-                <div className="font-medium text-slate-900 dark:text-white">Appearance Theme</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Currently using {theme === 'dark' ? 'Dark Navy' : 'Light'} mode.
+                <div className="font-semibold text-[#14243B]">Interface Theme</div>
+                <div className="text-[11px] text-[#64748B]">
+                  Standardized high-contrast light editorial palette.
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-navy-600 dark:text-slate-200 dark:hover:bg-navy-800"
-              >
-                Toggle to {theme === 'dark' ? 'Light' : 'Dark'}
-              </button>
+              <Badge variant="cyan">Light Mode</Badge>
             </div>
           </div>
         </Card>
 
-        {/* ntfy Configuration */}
         <Card>
           <CardHeader
             title="ntfy Server & Topic"
@@ -161,7 +147,7 @@ export function SettingsPage({
           />
           <div className="space-y-4 p-5 text-xs">
             <div>
-              <label className="block font-medium text-slate-700 dark:text-slate-300">
+              <label className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
                 ntfy Server URL
               </label>
               <input
@@ -169,12 +155,12 @@ export function SettingsPage({
                 value={ntfyServer}
                 onChange={(e) => setNtfyServer(e.target.value)}
                 placeholder="https://ntfy.sh"
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-navy-600 dark:bg-navy-900 dark:text-white"
+                className="mt-1.5 w-full border border-[#D5E2F2] bg-white px-3 py-2 text-xs text-[#14243B] focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium text-slate-700 dark:text-slate-300">
+              <label className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
                 Notification Topic
               </label>
               <input
@@ -182,34 +168,34 @@ export function SettingsPage({
                 value={ntfyTopic}
                 onChange={(e) => setNtfyTopic(e.target.value)}
                 placeholder="private-random-topic-name"
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 dark:border-navy-600 dark:bg-navy-900 dark:text-white"
+                className="mt-1.5 w-full border border-[#D5E2F2] bg-white px-3 py-2 font-mono text-xs text-[#14243B] focus:border-[#2563EB] focus:outline-none"
               />
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                Existing firmware reference topic: <code>{FIRMWARE_SPECS.referenceNtfyTopic}</code>. Replace with a private topic for real deployments.
+              <p className="mt-1.5 text-[11px] text-[#64748B]">
+                Existing firmware reference topic: <code className="font-mono text-[#14243B]">{FIRMWARE_SPECS.referenceNtfyTopic}</code>. Replace with a private topic for real deployments.
               </p>
             </div>
 
-            <label className="flex items-center gap-2.5 text-slate-700 dark:text-slate-300 cursor-pointer">
+            <label className="flex items-center gap-2.5 text-[#14243B] font-medium cursor-pointer">
               <input
                 type="checkbox"
                 checked={subscribeEnabled}
                 onChange={(e) => setSubscribeEnabled(e.target.checked)}
-                className="rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+                className="h-4 w-4 accent-[#2563EB]"
               />
               <span>Subscribe to this topic via the Node.js backend SSE relay</span>
             </label>
 
-            <div className="rounded-xl border border-teal-500/30 bg-teal-500/8 p-3.5 text-[11px] text-teal-900 dark:text-teal-200 flex items-start gap-2">
-              <Shield className="h-4 w-4 shrink-0 mt-0.5 text-teal-500" />
-              <span>
-                Wi-Fi passwords, device API keys, and ntfy access tokens are never stored in or exposed to the browser. Configure secrets strictly in the server <code>.env</code> file and firmware provisioning.
+            <div className="border border-[#BFDBFE] border-l-[3px] border-l-[#2563EB] bg-[#EAF2FF] p-3.5 text-[11px] text-[#14243B] flex items-start gap-2">
+              <Shield className="h-4 w-4 shrink-0 mt-0.5 text-[#2563EB]" />
+              <span className="leading-relaxed">
+                Wi-Fi passwords, device API keys, and ntfy access tokens are never stored in or exposed to the browser. Configure secrets strictly in the server <code className="font-mono">.env</code> file and firmware provisioning.
               </span>
             </div>
           </div>
         </Card>
       </div>
 
-      {/* Firmware Settings (Read-only unless supported remote API exists) */}
+      {/* Firmware Settings (Read-only) */}
       <Card>
         <CardHeader
           title="On-Device Firmware Settings (Read-Only)"
@@ -226,36 +212,36 @@ export function SettingsPage({
             </Badge>
           }
         />
-        <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-3 text-xs">
-          <div className="rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50/70 dark:bg-navy-900/60 p-4">
-            <div className="text-slate-500 dark:text-slate-400">Fall Detection Threshold</div>
-            <div className="mt-1.5 font-mono text-xl font-bold text-slate-900 dark:text-white">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#D5E2F2] bg-white text-xs">
+          <div className="p-5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#64748B]">
+              Fall Detection Threshold
+            </div>
+            <div className="mt-2 font-mono text-2xl font-semibold text-[#14243B] tabular-nums">
               {FIRMWARE_SPECS.defaultFallThresholdMs2} m/s²
             </div>
-            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-              Compiled in ESP32 firmware.
-            </p>
+            <p className="mt-1 text-[11px] text-[#64748B]">Compiled in ESP32 firmware.</p>
           </div>
-          <div className="rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50/70 dark:bg-navy-900/60 p-4">
-            <div className="text-slate-500 dark:text-slate-400">SOS Cancellation Window</div>
-            <div className="mt-1.5 font-mono text-xl font-bold text-slate-900 dark:text-white">
+          <div className="p-5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#64748B]">
+              SOS Cancellation Window
+            </div>
+            <div className="mt-2 font-mono text-2xl font-semibold text-[#14243B] tabular-nums">
               {FIRMWARE_SPECS.cancellationWindowSeconds} seconds
             </div>
-            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-              Physical button on GPIO 25.
-            </p>
+            <p className="mt-1 text-[11px] text-[#64748B]">Physical button on GPIO 25.</p>
           </div>
-          <div className="rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50/70 dark:bg-navy-900/60 p-4">
-            <div className="text-slate-500 dark:text-slate-400">Wi-Fi Credentials</div>
-            <div className="mt-1.5 font-mono text-sm font-semibold text-slate-700 dark:text-slate-300">
+          <div className="p-5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#64748B]">
+              Wi-Fi Credentials
+            </div>
+            <div className="mt-2 font-mono text-sm font-semibold text-[#14243B]">
               Hidden / Device-Only
             </div>
-            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-              Never transmitted to or shown in the browser.
-            </p>
+            <p className="mt-1 text-[11px] text-[#64748B]">Never transmitted to or shown in browser.</p>
           </div>
         </div>
-        <div className="border-t border-slate-200/80 dark:border-navy-700/70 px-5 py-3.5 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="border-t border-[#D5E2F2] bg-[#F5F8FC] px-5 py-3.5 text-[11.5px] text-[#64748B]">
           Remote device configuration is disabled because the current ESP32 firmware does not implement a remote configuration API. To change threshold or countdown duration on the wearable card, update the firmware constants and re-flash the ESP32.
         </div>
       </Card>
@@ -263,7 +249,7 @@ export function SettingsPage({
       <div className="flex justify-end">
         <button
           type="submit"
-          className="rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-500 shadow-glow transition-colors"
+          className="bg-[#2563EB] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#1D4ED8] transition-colors"
         >
           Save Dashboard Settings
         </button>

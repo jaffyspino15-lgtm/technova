@@ -16,14 +16,16 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${
+      className={`flex flex-wrap items-center justify-between gap-3 border px-4 py-3 text-xs ${
         isError
-          ? 'border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-200'
-          : 'border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200'
+          ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
+          : 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]'
       }`}
     >
       <div className="flex items-start gap-2.5 min-w-0 flex-1">
-        <AlertCircle className={`mt-0.5 h-4 w-4 shrink-0 ${isError ? 'text-red-500' : 'text-amber-500'}`} />
+        <AlertCircle
+          className={`mt-0.5 h-4 w-4 shrink-0 ${isError ? 'text-[#DC2626]' : 'text-[#D97706]'}`}
+        />
         <span className="leading-relaxed">{message}</span>
       </div>
       <div className="flex items-center gap-2 shrink-0">
@@ -33,7 +35,7 @@ export function ErrorBanner({
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss notice"
-            className="rounded-lg p-1 hover:bg-black/5 dark:hover:bg-white/10"
+            className="p-1 hover:bg-black/5 transition-colors"
           >
             <X className="h-3.5 w-3.5" />
           </button>

@@ -5,9 +5,9 @@ export function LoadingState({ label = 'Connecting to VIGITAG…' }: { label?: s
     <div
       role="status"
       aria-live="polite"
-      className="flex items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white/80 px-5 py-8 text-sm text-slate-600 dark:border-navy-700 dark:bg-navy-850/80 dark:text-slate-300"
+      className="flex items-center gap-2.5 border border-[#D5E2F2] bg-[#F5F8FC] px-4 py-3 text-xs font-medium text-[#14243B]"
     >
-      <Loader2 className="h-4 w-4 animate-spin text-cyan-500 motion-decorative" />
+      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB] motion-decorative" />
       <span>{label}</span>
     </div>
   );

@@ -1,10 +1,8 @@
 import {
   FlaskConical,
   Menu,
-  Moon,
   Radio,
   RefreshCw,
-  Sun,
   Wifi,
   WifiOff,
   HelpCircle,
@@ -13,24 +11,44 @@ import type { RouteId } from '../../types/fallguard';
 import { useFallGuard } from '../../hooks/useFallGuard';
 import { Badge } from '../ui/Badge';
 
-const ROUTE_TITLES: Record<RouteId, { title: string; subtitle: string }> = {
-  dashboard: { title: 'Monitoring Dashboard', subtitle: 'ESP32 smart ID card telemetry & fall monitoring overview' },
-  'fall-detection': { title: 'Fall Detection', subtitle: 'Live monitoring state, 10-second cancellation window & event outcomes' },
-  alerts: { title: 'Alert Center', subtitle: 'ntfy notification stream, filtering, subscriptions & manual test alerts' },
-  device: { title: 'Device Details', subtitle: 'ESP32 & MPU6050 hardware wiring, sensor configuration & constraints' },
-  history: { title: 'Event History', subtitle: 'Searchable log of normal, cancelled & escalated events with CSV export' },
-  settings: { title: 'Settings', subtitle: 'Dashboard preferences, ntfy subscription & firmware configuration guide' },
+const ROUTE_TITLES: Record<RouteId, { code: string; title: string; subtitle: string }> = {
+  dashboard: {
+    code: 'SYS / 01',
+    title: 'Monitoring Dashboard',
+    subtitle: 'ESP32 smart ID card telemetry & fall monitoring overview',
+  },
+  'fall-detection': {
+    code: 'SYS / 02',
+    title: 'Fall Detection',
+    subtitle: 'Monitoring state, 10-second cancellation window & event outcomes',
+  },
+  alerts: {
+    code: 'SYS / 03',
+    title: 'Alert Center',
+    subtitle: 'ntfy notification stream, filtering, subscriptions & manual test alerts',
+  },
+  device: {
+    code: 'SYS / 04',
+    title: 'Device Details',
+    subtitle: 'ESP32 & MPU6050 hardware wiring, sensor configuration & constraints',
+  },
+  history: {
+    code: 'SYS / 05',
+    title: 'Event History',
+    subtitle: 'Searchable log of normal, cancelled & escalated events with CSV export',
+  },
+  settings: {
+    code: 'SYS / 06',
+    title: 'Settings',
+    subtitle: 'Dashboard preferences, ntfy subscription & firmware configuration guide',
+  },
 };
 
 export function TopBar({
   activeRoute,
-  theme,
-  onToggleTheme,
   onOpenMobileMenu,
 }: {
   activeRoute: RouteId;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
   onOpenMobileMenu: () => void;
 }) {
   const { mode, setMode, device, backendStatus, refreshBackend } = useFallGuard();
@@ -51,62 +69,72 @@ export function TopBar({
         : HelpCircle;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200/90 bg-white/90 backdrop-blur-md dark:border-navy-800 dark:bg-navy-950/85">
-      <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 bg-white border-b border-[#D5E2F2]">
+      {/* Restrained 2px precision accent bar */}
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#D5E2F2]"
+      />
+
+      <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="lg:hidden rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-navy-700 dark:text-slate-300 dark:hover:bg-navy-800"
+            className="lg:hidden border border-[#D5E2F2] bg-white p-2 text-[#14243B] hover:bg-[#F5F8FC] transition-colors"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-4 w-4" />
           </button>
           <div className="min-w-0">
-            <h1 className="truncate text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              {meta.title}
-            </h1>
-            <p className="hidden sm:block truncate text-xs text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2.5">
+              <span className="hidden sm:inline font-mono text-[10px] font-medium tracking-[0.12em] text-[#2563EB]">
+                {meta.code}
+              </span>
+              <h1 className="truncate text-[17px] font-extrabold tracking-[-0.02em] text-[#14243B]">
+                {meta.title}
+              </h1>
+            </div>
+            <p className="hidden sm:block truncate text-[12px] text-[#64748B]">
               {meta.subtitle}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* Device connectivity pill */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <Badge variant={connectivityVariant} className="hidden md:inline-flex">
-            <ConnectivityIcon className="h-3.5 w-3.5" />
-            <span className="capitalize">{device.connectivity}</span>
+            <ConnectivityIcon className="h-3 w-3" />
+            <span>{device.connectivity}</span>
           </Badge>
 
-          {/* Live / Demo toggle */}
+          {/* Segmented Live / Demo switch */}
           <div
             role="group"
             aria-label="Data source mode"
-            className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-navy-700 dark:bg-navy-900"
+            className="inline-flex items-center border border-[#D5E2F2] bg-[#F5F8FC] p-0.5"
           >
             <button
               type="button"
               onClick={() => setMode('live')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                 mode === 'live'
-                  ? 'bg-white text-cyan-700 shadow-sm dark:bg-cyan-500/20 dark:text-cyan-300'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#2563EB] text-white'
+                  : 'text-[#64748B] hover:text-[#14243B]'
               }`}
             >
-              <Radio className="h-3.5 w-3.5" />
+              <Radio className="h-3 w-3" />
               <span>Live</span>
             </button>
             <button
               type="button"
               onClick={() => setMode('demo')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                 mode === 'demo'
-                  ? 'bg-amber-400/90 text-navy-950 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#14243B] text-white'
+                  : 'text-[#64748B] hover:text-[#14243B]'
               }`}
             >
-              <FlaskConical className="h-3.5 w-3.5" />
+              <FlaskConical className="h-3 w-3" />
               <span>Demo</span>
             </button>
           </div>
@@ -117,24 +145,13 @@ export function TopBar({
               onClick={() => void refreshBackend()}
               title={`Backend: ${backendStatus}. Click to refresh.`}
               aria-label="Refresh backend connection"
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-navy-700 dark:text-slate-300 dark:hover:bg-navy-800 transition-colors"
+              className="border border-[#D5E2F2] bg-white p-2 text-[#14243B] hover:bg-[#EAF2FF] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
             >
               <RefreshCw
-                className={`h-4 w-4 ${backendStatus === 'checking' ? 'animate-spin motion-decorative' : ''}`}
+                className={`h-3.5 w-3.5 ${backendStatus === 'checking' ? 'animate-spin motion-decorative' : ''}`}
               />
             </button>
           )}
-
-          {/* Theme toggle */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-navy-700 dark:text-slate-300 dark:hover:bg-navy-800 transition-colors"
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
-          </button>
         </div>
       </div>
     </header>

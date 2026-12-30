@@ -33,7 +33,7 @@ function readRouteFromHash(): RouteId {
 function Shell() {
   const [route, setRoute] = useState<RouteId>(() => readRouteFromHash());
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  useTheme();
   const {
     mode,
     setMode,
@@ -68,7 +68,7 @@ function Shell() {
   return (
     <div
       data-emergency={isEmergencyActive ? 'true' : 'false'}
-      className="min-h-screen bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 bg-grid-navy"
+      className="min-h-screen bg-white text-[#14243B]"
     >
       <Sidebar
         activeRoute={route}
@@ -80,21 +80,19 @@ function Shell() {
       <div className="lg:pl-64 flex min-h-screen flex-col">
         <TopBar
           activeRoute={route}
-          theme={theme}
-          onToggleTheme={toggleTheme}
           onOpenMobileMenu={() => setMobileOpen(true)}
         />
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          {/* Emergency sticky alert notice (no decorative motion) */}
+        <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-7 sm:px-6 lg:px-10">
+          {/* Emergency sticky alert notice (sharp, zero decorative motion) */}
           {isEmergencyActive && !emergencyBannerDismissed && (
             <div
               role="alert"
-              className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-500 bg-red-600 px-5 py-3.5 text-white shadow-glow-red"
+              className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-[#DC2626] bg-[#DC2626] px-5 py-3.5 text-white"
             >
               <div className="flex items-center gap-3">
                 <ShieldAlert className="h-5 w-5 shrink-0" />
-                <div className="text-xs sm:text-sm font-semibold">
+                <div className="text-xs sm:text-[13px] font-semibold">
                   {mode === 'demo'
                     ? 'SIMULATED EMERGENCY ALERT ACTIVE — Review Demo Alert Center.'
                     : 'EMERGENCY FALL ALERT ACTIVE — Check Alert Center immediately.'}
@@ -104,7 +102,7 @@ function Shell() {
                 <button
                   type="button"
                   onClick={() => navigate('alerts')}
-                  className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-50"
+                  className="bg-white px-3 py-1.5 text-xs font-bold text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors"
                 >
                   Open Alert Center
                 </button>
@@ -112,7 +110,7 @@ function Shell() {
                   type="button"
                   onClick={acknowledgeAlertBanner}
                   aria-label="Dismiss emergency banner"
-                  className="rounded-lg p-1.5 hover:bg-white/15"
+                  className="p-1.5 hover:bg-white/15 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -122,19 +120,19 @@ function Shell() {
 
           {/* Backend status banner in Live mode */}
           {mode === 'live' && backendStatus === 'checking' && (
-            <div className="mb-5">
+            <div className="mb-6">
               <LoadingState label="Checking optional VIGITAG backend…" />
             </div>
           )}
           {mode === 'live' && backendStatus === 'offline' && backendError && (
-            <div className="mb-5">
+            <div className="mb-6">
               <ErrorBanner
                 message={backendError}
                 action={
                   <button
                     type="button"
                     onClick={() => setMode('demo')}
-                    className="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-navy-950 hover:bg-amber-400"
+                    className="bg-[#14243B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2563EB] transition-colors"
                   >
                     Switch to Demo Mode
                   </button>
@@ -143,16 +141,14 @@ function Shell() {
             </div>
           )}
 
-          {/* Explicit Demo Mode Controls */}
           <DemoControlBar />
 
-          {/* Active Route */}
           {route === 'dashboard' && <DashboardPage onNavigate={navigate} />}
           {route === 'fall-detection' && <FallDetectionPage />}
           {route === 'alerts' && <AlertCenterPage />}
           {route === 'device' && <DeviceDetailsPage />}
           {route === 'history' && <EventHistoryPage />}
-          {route === 'settings' && <SettingsPage theme={theme} onToggleTheme={toggleTheme} />}
+          {route === 'settings' && <SettingsPage />}
 
           <PrototypeNotice />
         </main>
@@ -163,12 +159,12 @@ function Shell() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-4 right-4 z-50 flex max-w-sm items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md ${
+          className={`fixed bottom-5 right-5 z-50 flex max-w-sm items-start gap-2.5 border px-4 py-3 text-xs font-medium shadow-elevated ${
             statusMessage.kind === 'error'
-              ? 'border-red-500/50 bg-red-950/90 text-red-100'
+              ? 'border-[#DC2626] bg-[#FEF2F2] text-[#991B1B]'
               : statusMessage.kind === 'success'
-                ? 'border-emerald-500/50 bg-emerald-950/90 text-emerald-100'
-                : 'border-cyan-500/40 bg-navy-900/95 text-slate-100'
+                ? 'border-[#059669] bg-[#ECFDF5] text-[#065F46]'
+                : 'border-[#14243B] bg-[#14243B] text-white'
           }`}
         >
           <span className="flex-1 leading-relaxed">{statusMessage.text}</span>
@@ -176,7 +172,7 @@ function Shell() {
             type="button"
             onClick={dismissStatusMessage}
             aria-label="Close message"
-            className="rounded p-0.5 hover:bg-white/10"
+            className="p-0.5 hover:opacity-75 transition-opacity"
           >
             <X className="h-3.5 w-3.5" />
           </button>

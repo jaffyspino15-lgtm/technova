@@ -4,35 +4,45 @@
 
 @layer base {
   html {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #FFFFFF;
+    color: #14243B;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100;
+    background-color: #FFFFFF;
+    color: #14243B;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-cyan-500;
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
   }
 }
 
-/* Custom subtle scrollbars */
+/* Crisp tabular numerals for telemetry data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #F5F8FC;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-navy-700 rounded-full;
+  background: #D5E2F2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-navy-600;
+  background: #94A3B8;
 }
 
 /* Suppress non-essential motion during active emergencies or when user prefers reduced motion */
@@ -52,17 +62,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Subtle healthcare command-center grid background in dark mode */
-.dark .bg-grid-navy {
-  background-image:
-    radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.08), transparent 40%),
-    radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.06), transparent 36%);
-}
-
-.bg-grid-navy {
-  background-image:
-    radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.06), transparent 40%),
-    radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.05), transparent 36%);
 }
