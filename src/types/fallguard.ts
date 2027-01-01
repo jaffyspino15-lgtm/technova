@@ -2,7 +2,6 @@ export type RouteId =
   | 'dashboard'
   | 'fall-detection'
   | 'alerts'
-  | 'device'
   | 'history'
   | 'settings';
 

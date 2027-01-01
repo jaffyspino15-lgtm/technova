@@ -12,7 +12,6 @@ import { PrototypeNotice } from './components/dashboard/PrototypeNotice';
 import { DashboardPage } from './pages/DashboardPage';
 import { FallDetectionPage } from './pages/FallDetectionPage';
 import { AlertCenterPage } from './pages/AlertCenterPage';
-import { DeviceDetailsPage } from './pages/DeviceDetailsPage';
 import { EventHistoryPage } from './pages/EventHistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
 
@@ -20,7 +19,6 @@ const VALID_ROUTES: RouteId[] = [
   'dashboard',
   'fall-detection',
   'alerts',
-  'device',
   'history',
   'settings',
 ];
@@ -146,7 +144,6 @@ function Shell() {
           {route === 'dashboard' && <DashboardPage onNavigate={navigate} />}
           {route === 'fall-detection' && <FallDetectionPage />}
           {route === 'alerts' && <AlertCenterPage />}
-          {route === 'device' && <DeviceDetailsPage />}
           {route === 'history' && <EventHistoryPage />}
           {route === 'settings' && <SettingsPage />}
 

@@ -1,7 +1,6 @@
 import {
   Activity,
   Bell,
-  Cpu,
   History,
   LayoutDashboard,
   Settings,
@@ -22,9 +21,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'dashboard', index: '01', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'fall-detection', index: '02', label: 'Fall Detection', icon: Activity },
   { id: 'alerts', index: '03', label: 'Alert Center', icon: Bell },
-  { id: 'device', index: '04', label: 'Device Details', icon: Cpu },
-  { id: 'history', index: '05', label: 'Event History', icon: History },
-  { id: 'settings', index: '06', label: 'Settings', icon: Settings },
+  { id: 'history', index: '04', label: 'Event History', icon: History },
+  { id: 'settings', index: '05', label: 'Settings', icon: Settings },
 ];
 
 export function Sidebar({

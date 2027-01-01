@@ -11,7 +11,6 @@ A modern, responsive IoT healthcare dashboard built with **React, TypeScript, Vi
 - **Dashboard**: Connectivity status (`Online` / `Offline` / `Unknown` via last-seen timeout), monitoring state, latest acceleration magnitude (`m/s²`), X/Y/Z readings, real-time Recharts graph with `22 m/s²` threshold line, SOS/LED/buzzer indicators, recent alerts, and last communication time.
 - **Fall Detection**: Normal, potential fall, and escalated alert views with a visual **10-second cancellation countdown**, peak event acceleration, cancelled/escalated log, and explicit explanation that only the physical SOS button (`GPIO 25`) cancels a pending alert on current hardware.
 - **Alert Center**: Live ntfy notification stream relayed via the optional Node.js backend, date/type filtering, prominent emergency display, subscription configuration, and a safe manual **`[TEST]`** notification feature (local loopback by default; never auto-sends real emergency alerts during development).
-- **Device Details**: Complete ESP32 + MPU6050 hardware specs (`GPIO 21/22/25/26/27`, `±8g`, `±500 °/s`, `21 Hz` filter, `22 m/s²` threshold, `10s` cancellation window), reference ntfy endpoint notes, and integration constraints.
 - **Event History**: Searchable log with `normal`, `cancelled`, and `escalated` filters, inspection modal, CSV export (with formula-injection escaping), and local/backend persistence strictly separated between **Live** and **Demo** data.
 - **Settings**: Device display name, ntfy server/topic, offline timeout, chart axis overlay, dark/light theme toggle, clear separation between dashboard preferences and read-only firmware settings, and zero Wi-Fi passwords exposed in the browser.
 - **Explicit Demo Mode**: Simulate normal movement, high acceleration, potential fall, physical SOS cancellation, countdown expiry, emergency alert, and device disconnection without contaminating live records.
@@ -43,7 +42,7 @@ A modern, responsive IoT healthcare dashboard built with **React, TypeScript, Vi
     ├── components/                  # UI primitives, layout shell, chart, countdown ring
     ├── constants/hardware.ts        # Verified ESP32 & MPU6050 specs
     ├── hooks/                       # useFallGuard context & useTheme hook
-    ├── pages/                       # Dashboard, Fall Detection, Alerts, Device, History, Settings
+    ├── pages/                       # Dashboard, Fall Detection, Alerts, History, Settings
     ├── services/                    # Backend API client & Demo Mode simulator
     ├── types/fallguard.ts           # TypeScript domain models
     └── utils/                       # State machine, formatting, storage & Vitest tests

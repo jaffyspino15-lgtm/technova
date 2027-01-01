@@ -289,7 +289,7 @@ export function AlertCenterPage() {
                   className="mt-1.5 w-full border border-[#D5E2F2] bg-white px-3 py-2 font-mono text-xs text-[#14243B] focus:border-[#2563EB] focus:outline-none"
                 />
                 <p className="mt-1.5 text-[11px] text-[#64748B]">
-                  Avoid reusing public demo topics in production. Existing firmware reference is documented in Device Details.
+                  Avoid reusing public demo topics in production. See Settings and the telemetry guide for firmware reference details.
                 </p>
               </div>
               <label className="flex items-center gap-2.5 text-xs font-medium text-[#14243B] cursor-pointer">

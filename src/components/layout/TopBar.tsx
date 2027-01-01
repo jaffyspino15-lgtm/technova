@@ -27,18 +27,13 @@ const ROUTE_TITLES: Record<RouteId, { code: string; title: string; subtitle: str
     title: 'Alert Center',
     subtitle: 'ntfy notification stream, filtering, subscriptions & manual test alerts',
   },
-  device: {
-    code: 'SYS / 04',
-    title: 'Device Details',
-    subtitle: 'ESP32 & MPU6050 hardware wiring, sensor configuration & constraints',
-  },
   history: {
-    code: 'SYS / 05',
+    code: 'SYS / 04',
     title: 'Event History',
     subtitle: 'Searchable log of normal, cancelled & escalated events with CSV export',
   },
   settings: {
-    code: 'SYS / 06',
+    code: 'SYS / 05',
     title: 'Settings',
     subtitle: 'Dashboard preferences, ntfy subscription & firmware configuration guide',
   },
